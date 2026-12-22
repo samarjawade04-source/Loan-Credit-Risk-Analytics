@@ -1,0 +1,141 @@
+{
+  "validation_phase": "Phase 2, Task 5",
+  "overall_status": "PASS",
+  "validated_at_utc": "2026-12-22T13:43:57Z",
+  "production_run_id": "20261222T133151Z_97aedc5e",
+  "schema_version": "1.0.0",
+  "manifest_modified": false,
+  "production_data_modified": false,
+  "artifacts": {
+    "raw_input": {
+      "path": "data/raw/accepted_2007_to_2018Q4.csv.gz",
+      "size_bytes": 392582231,
+      "sha256": "55c16f75120f897683f02e7aabcf080d0e4a20c4832feb1d592cfa941bd62a2d",
+      "status": "PASS"
+    },
+    "loans_cleaned_parquet": {
+      "path": "data/processed/loans_cleaned.parquet",
+      "size_bytes": 150406716,
+      "sha256": "893ea220dab653e0f0c318e6c1fcc1a35a234dcc0cbd939a493aa84188ec9d79",
+      "rows": 2260668,
+      "columns": 72,
+      "row_groups": 46,
+      "status": "PASS"
+    },
+    "audit_non_loan_rows_parquet": {
+      "path": "data/processed/audit_non_loan_rows.parquet",
+      "size_bytes": 2346,
+      "sha256": "3f1d3aafeafb262cf0aca3379d3a0cb036e99fbd0323006b5a6de424172857d0",
+      "rows": 33,
+      "columns": 4,
+      "status": "PASS"
+    }
+  },
+  "independent_reconciliation": {
+    "elapsed_seconds": 53.59,
+    "rss_end_mb": 491.81,
+    "raw_post_header_records": 2260701,
+    "raw_unique_loan_ids": 2260668,
+    "raw_duplicate_loan_ids": 0,
+    "cleaned_loan_records": 2260668,
+    "cleaned_duplicate_loan_ids": 0,
+    "cleaned_missing_in_raw": 0,
+    "raw_missing_in_clean": 0,
+    "record_level_loan_status_mismatches": 0,
+    "quarantined_records": 33,
+    "quarantine_exact_line_and_text_match": true,
+    "quarantine_classes": {
+      "quarterly_funding_summary": 32,
+      "legacy_policy_divider": 1
+    },
+    "unexpected_non_loan_rows": 0,
+    "lti_eligible_records": 2258997,
+    "status": "PASS"
+  },
+  "status_counts": {
+    "Fully Paid": 1076751,
+    "Current": 878317,
+    "Charged Off": 268559,
+    "Late (31-120 days)": 21467,
+    "In Grace Period": 8436,
+    "Late (16-30 days)": 4349,
+    "Does not meet the credit policy. Status:Fully Paid": 1988,
+    "Does not meet the credit policy. Status:Charged Off": 761,
+    "Default": 40
+  },
+  "data_quality_flags": {
+    "flag_dti_negative": 2,
+    "flag_dti_eq_999": 135,
+    "flag_dti_gt_100": 2561,
+    "flag_inc_zero": 1667,
+    "flag_inc_gt_1m": 583,
+    "flag_lti_undefined": 1671,
+    "flag_pull_before_issue": 2255,
+    "emp_length_missing": 146907,
+    "issue_date_range": "2007-06-01..2018-12-01"
+  },
+  "financial_precision_verification": {
+    "policy": "DECIMAL(14,2) ROUND_HALF_UP",
+    "portfolio_cleaned_sums": {
+      "loan_amnt": "34016115925.00",
+      "funded_amnt": "34004208600.00",
+      "out_prncp": "9510384856.44",
+      "total_rec_prncp": "21489393643.58",
+      "recoveries": "325262956.86",
+      "collection_recovery_fee": "54216630.84"
+    },
+    "portfolio_raw_unrounded_sums": {
+      "loan_amnt": "34016115925.0",
+      "funded_amnt": "34004208600.0",
+      "out_prncp": "9510384856.44",
+      "total_rec_prncp": "21489393643.58",
+      "recoveries": "325262956.86289283607364",
+      "collection_recovery_fee": "54216619.196082183405735550"
+    },
+    "charged_off": {
+      "row_count": 268559,
+      "sub_cent_collection_recovery_fee_rows": 155711,
+      "sub_cent_recoveries_rows": 24,
+      "raw_unrounded_gross_principal_loss_proxy": "2999584427.15",
+      "raw_unrounded_recoveries": "324810542.54536313085114",
+      "raw_unrounded_collection_recovery_fee": "54121686.288082061206533746",
+      "cleaned_gross_principal_loss_proxy": "2999584427.15",
+      "cleaned_recoveries": "324810542.55",
+      "cleaned_collection_recovery_fee": "54121697.95",
+      "cleaned_net_recovery_amount": "270688844.60",
+      "cleaned_net_principal_loss_proxy": "2728895582.55",
+      "fee_rounding_delta": "11.661917938793466254",
+      "rec_rounding_delta": "0.00463686914886",
+      "neg_net_loss_lt_m001_raw_decimal": 85,
+      "neg_net_loss_eq_m001_raw_decimal": 1,
+      "neg_net_loss_lt_m001_cleaned_decimal": 85,
+      "neg_net_loss_lt_m001_float64_artifact": 86
+    },
+    "record_level_formula_mismatches": 0,
+    "non_co_non_null_proxy_values": 0,
+    "status": "PASS"
+  },
+  "cohorts_and_leakage": {
+    "36m_dev": 320563,
+    "36m_holdout": 283173,
+    "36m_holdout_resolved": 283026,
+    "36m_sept_holdout": 194363,
+    "60m_dev": 17517,
+    "60m_holdout": 34392,
+    "60m_holdout_resolved": 34382,
+    "60m_sept_holdout": 22503,
+    "excluded": 1605023,
+    "dev_holdout_overlap": 0,
+    "legacy_policy_in_mature_cohorts": 0,
+    "whitelist_size": 26,
+    "blacklist_size": 18,
+    "whitelist_blacklist_overlap": 0,
+    "status": "PASS"
+  },
+  "automated_tests": {
+    "validate_data_cli": "PASS",
+    "pytest_validation_only": {"passed": 6, "failed": 0, "skipped": 0, "errors": 0, "duration_seconds": 2.29},
+    "pytest_full_cleaning_suite": {"passed": 41, "failed": 0, "skipped": 0, "errors": 0, "duration_seconds": 20.44},
+    "breakdown": {"unit": 29, "integration": 6, "validation": 6}
+  }
+}

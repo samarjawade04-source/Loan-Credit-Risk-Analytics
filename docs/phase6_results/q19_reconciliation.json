@@ -1,0 +1,68 @@
+{
+  "aggregate_rows": 36,
+  "completed_at_utc": "2026-12-22T15:24:35.773794+00:00",
+  "dataset": {
+    "cleaned_columns": 72,
+    "cleaned_rows": 2260668,
+    "kpi_definitions_version": "1.0.0",
+    "loans_parquet_sha256": "893ea220dab653e0f0c318e6c1fcc1a35a234dcc0cbd939a493aa84188ec9d79",
+    "run_id": "20261222T133151Z_97aedc5e",
+    "schema_version": "1.0.0"
+  },
+  "decimal_tolerance_usd": "0.00",
+  "development_csv_sha256": "63474f3249e01b281a76f9274b0dee5db163b71f70a427466c42656417969e70",
+  "elapsed_seconds": 23.481,
+  "membership": [
+    {
+      "issued_loans": 320563,
+      "split": "dev",
+      "term_months": 36,
+      "window": "full"
+    },
+    {
+      "issued_loans": 283173,
+      "split": "holdout",
+      "term_months": 36,
+      "window": "full"
+    },
+    {
+      "issued_loans": 194363,
+      "split": "holdout",
+      "term_months": 36,
+      "window": "september"
+    },
+    {
+      "issued_loans": 17517,
+      "split": "dev",
+      "term_months": 60,
+      "window": "full"
+    },
+    {
+      "issued_loans": 34392,
+      "split": "holdout",
+      "term_months": 60,
+      "window": "full"
+    },
+    {
+      "issued_loans": 22503,
+      "split": "holdout",
+      "term_months": 60,
+      "window": "september"
+    }
+  ],
+  "method_sha256": {
+    "docs/cleaning_rules.md": "c293a84a6e7787e4420167f8a550207d45fd8f74f378845fa5fe821438296b05",
+    "docs/cohort_definition.md": "23bd95fc4d6d24d93610ff5f5efd755a47de3e03e3cdc29167c10d44607e247d",
+    "docs/kpi_definitions.md": "06ef762471717f4abf2f9ba71fdda798d26103deab40a00f4bd0246f1b12fd77",
+    "docs/phase6_policy_design.json": "36299a15a41a4f2a1fa86f89f2b0ba367cd5f52065fca4a0ffa8c5b7f68f88b8",
+    "sql/03_create_views.sql": "22718469f85c217050cdc0454af2e5089da63e6ecf3c2c6717fb7dbab71f7ebf",
+    "sql/policy/policy_metrics.sql": "0fa070996e6f4721df564eb1e07c828a372ed6467ad01d1fcf9ce6811683219c",
+    "sql/policy/q19_development.sql": "1f31e54eea12222e041a872dcf2b7c825b6472aa5493c65b3ec49ff17c11c9ff",
+    "sql/policy/q20_holdout.sql": "c2e840698a6c4dde91f8904a14eefb64f8f6955bf9ab5fc088eb54526cae5786",
+    "src/phase6_metrics.py": "a3199fb46342b5a22b255c2627bb14b278703a006e3926f6cfae4b093ddc0379",
+    "src/run_phase6.py": "f128cc2e8f73adec5f8ac9994d6e1df644233d204cb7a7f9a686b641810ec112"
+  },
+  "sql_python_exact_match": true,
+  "stage": "Q19 development only",
+  "verified_phase4_benchmarks": true
+}

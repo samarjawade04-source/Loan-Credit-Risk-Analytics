@@ -1,0 +1,128 @@
+{
+  "selection": {
+    "minimum_loan_retention_percent": 80,
+    "minimum_funded_retention_percent": 80,
+    "minimum_benchmark_floors": [
+      75,
+      80,
+      85,
+      90
+    ],
+    "objective": "Maximize the smaller signed loss-rate reduction across the two development terms, subject to both retention floors in both terms and a strictly positive reduction in both. Break ties by fewer conditions, larger minimum funded retention, then policy ID. Otherwise retain all.",
+    "application": "One common rule across both terms. Grade order A through G. DTI is origination percent, with a strict upper bound. Missing, negative or out-of-range DTI fails a DTI condition. No DTI check applies to grade-only rules."
+  },
+  "predictors": [
+    "grade",
+    "dti"
+  ],
+  "approved_view_features": [
+    "loan_amnt",
+    "funded_amnt",
+    "term_months",
+    "int_rate",
+    "installment",
+    "grade",
+    "sub_grade",
+    "emp_length_clean",
+    "home_ownership",
+    "annual_inc",
+    "verification_status",
+    "purpose",
+    "addr_state",
+    "dti",
+    "delinq_2yrs",
+    "earliest_cr_line",
+    "fico_range_low",
+    "fico_range_high",
+    "inq_last_6mths",
+    "open_acc",
+    "pub_rec",
+    "revol_bal",
+    "revol_util",
+    "total_acc",
+    "initial_list_status",
+    "application_type"
+  ],
+  "cohorts": [
+    {
+      "term": 36,
+      "dev_start": "2011-01-01",
+      "holdout_start": "2015-01-01",
+      "holdout_end": "2016-01-01",
+      "sept_end": "2015-10-01",
+      "dev_issued": 320563,
+      "holdout_issued": 283173,
+      "sept_issued": 194363,
+      "holdout_resolved": 283026,
+      "sept_resolved": 194357
+    },
+    {
+      "term": 60,
+      "dev_start": "2011-01-01",
+      "holdout_start": "2013-01-01",
+      "holdout_end": "2014-01-01",
+      "sept_end": "2013-10-01",
+      "dev_issued": 17517,
+      "holdout_issued": 34392,
+      "sept_issued": 22503,
+      "holdout_resolved": 34382,
+      "sept_resolved": 22503
+    }
+  ],
+  "policies": [
+    {
+      "policy": "retain_all",
+      "max_grade": null,
+      "dti_below": null
+    },
+    {
+      "policy": "grade_C",
+      "max_grade": "C",
+      "dti_below": null
+    },
+    {
+      "policy": "grade_D",
+      "max_grade": "D",
+      "dti_below": null
+    },
+    {
+      "policy": "grade_E",
+      "max_grade": "E",
+      "dti_below": null
+    },
+    {
+      "policy": "grade_F",
+      "max_grade": "F",
+      "dti_below": null
+    },
+    {
+      "policy": "dti_20",
+      "max_grade": null,
+      "dti_below": 20
+    },
+    {
+      "policy": "dti_30",
+      "max_grade": null,
+      "dti_below": 30
+    },
+    {
+      "policy": "grade_E_dti_30",
+      "max_grade": "E",
+      "dti_below": 30
+    },
+    {
+      "policy": "grade_F_dti_30",
+      "max_grade": "F",
+      "dti_below": 30
+    }
+  ],
+  "evaluation": {
+    "population": "Issued loans within the exact term-specific windows, mature, resolved as standard Fully Paid or Charged Off, and non-legacy. Term and issue date identify cohort membership only.",
+    "primary_metric": "Signed estimated net principal loss proxy divided by funded principal in the same retained or eligible population.",
+    "holdout": "Only baseline and selected development rule. Full date window is primary, through September is sensitivity.",
+    "uncertainty": "Pointwise 95% Wilson for charge-off shares; Newcombe score interval for holdout-minus-development charge-off share, separately for baseline and retained. Overlapping within-cohort comparisons are descriptive. Relative changes use the development value as denominator.",
+    "recovery": "Report signed net, gross with zero recovery credit, and capped-at-zero signed net as interpretive sensitivity; preserve signed primary proxies.",
+    "rounding": "Exact USD cents and integer counts; four decimal places ROUND_HALF_UP for percent and percentage-point exports; selection uses unrounded Decimal ratios."
+  },
+  "warehouse_load_run": "bbabdf8f-2e94-4cfe-b3b6-d635287dcfc7"
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "notebook": "notebooks/03_portfolio_eda.ipynb",
+    "elapsed_seconds": 6.47,
+    "executed_code_cells": 6,
+    "figure_outputs": 4,
+    "error_outputs": 0,
+    "kernel_python_version": "3.13.7"
+  },
+  {
+    "notebook": "notebooks/03_eda_statistics.ipynb",
+    "elapsed_seconds": 5.48,
+    "executed_code_cells": 6,
+    "figure_outputs": 4,
+    "error_outputs": 0,
+    "kernel_python_version": "3.13.7"
+  }
+]

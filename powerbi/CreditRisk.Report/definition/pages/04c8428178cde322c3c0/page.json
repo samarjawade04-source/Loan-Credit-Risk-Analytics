@@ -1,0 +1,96 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "04c8428178cde322c3c0",
+  "displayName": "Lending policy simulator",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1440,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EDF3F7'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0L"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "71b361cb8f8a0ae3ab9b",
+      "target": "c6f64668f98d0683eaa9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "71b361cb8f8a0ae3ab9b",
+      "target": "8f81dbc3122a3540c02a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "71b361cb8f8a0ae3ab9b",
+      "target": "b54298a0f1cae916ceea",
+      "type": "NoFilter"
+    },
+    {
+      "source": "71b361cb8f8a0ae3ab9b",
+      "target": "7c3abe2fa67a45c02ddc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "71b361cb8f8a0ae3ab9b",
+      "target": "8595f4c5f96a32da3826",
+      "type": "NoFilter"
+    },
+    {
+      "source": "71b361cb8f8a0ae3ab9b",
+      "target": "5f128576523b77b8ba8f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c987660a0a3d72906105",
+      "target": "41e36efe5c0f00016437",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c987660a0a3d72906105",
+      "target": "3f7db1cd42e25c8124c0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c987660a0a3d72906105",
+      "target": "58d8205920e7846cd14f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c987660a0a3d72906105",
+      "target": "3300e615d49d9ff5141e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c987660a0a3d72906105",
+      "target": "fe339ffb851ead85f838",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c987660a0a3d72906105",
+      "target": "cb74bd4524ef17ea6a38",
+      "type": "NoFilter"
+    }
+  ]
+}

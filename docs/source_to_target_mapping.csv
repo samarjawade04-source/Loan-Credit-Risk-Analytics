@@ -1,0 +1,73 @@
+source_column,parquet_type,target_table,target_column,postgres_type,nullable,role,notes
+loan_id,int64,analytics.fact_loans,loan_id,BIGINT,No,primary_key,Unique non-null loan identifier
+loan_amnt,decimal128(14,2),analytics.fact_loans,loan_amnt,"NUMERIC(14,2)",No,origination_whitelist,CHECK 500..40000
+funded_amnt,decimal128(14,2),analytics.fact_loans,funded_amnt,"NUMERIC(14,2)",No,origination_whitelist,CHECK 500..40000
+funded_amnt_inv,decimal128(14,2),analytics.fact_loans,funded_amnt_inv,"NUMERIC(14,2)",No,origination_whitelist,Reconciliation audit
+term_raw,string,analytics.dim_term,term_raw,VARCHAR(16),No,dimension_attr,Joined via term_key FK
+int_rate,decimal128(6,2),analytics.fact_loans,int_rate,"NUMERIC(6,2)",No,origination_whitelist,Contractual rate (not yield)
+installment,decimal128(12,2),analytics.fact_loans,installment,"NUMERIC(12,2)",No,origination_whitelist,Monthly installment USD
+grade,string,analytics.dim_grade,grade,CHAR(1),No,dimension_attr,Joined via grade_key FK
+sub_grade,string,analytics.dim_grade,sub_grade,CHAR(2),No,dimension_attr,Unique A1..G5 in dim_grade
+emp_length_raw,string,analytics.fact_loans,emp_length_raw,VARCHAR(16),Yes,audit_preserved,Preserves 146907 NULLs
+home_ownership,string,analytics.fact_loans,home_ownership,VARCHAR(16),No,origination_whitelist,Standardized uppercase
+annual_inc,decimal128(14,2),analytics.fact_loans,annual_inc,"NUMERIC(14,2)",Yes,origination_whitelist,Preserves 0 and >$1M extremes
+verification_status,string,analytics.fact_loans,verification_status,VARCHAR(24),No,origination_whitelist,Core CSV (absent in old mirror)
+issue_date,date32,analytics.fact_loans,issue_date,DATE,No,foreign_key_split,FK to dim_date(issue_date); day=1
+loan_status_raw,string,analytics.dim_status,loan_status_raw,VARCHAR(64),No,dimension_outcome,Exact 9 strings; joined via status_key
+purpose,string,analytics.dim_purpose,purpose,VARCHAR(32),No,dimension_attr,Joined via purpose_key FK
+addr_state,string,analytics.dim_geography,addr_state,CHAR(2),No,dimension_attr,Joined via state_key FK
+dti,decimal128(8,2),analytics.fact_loans,dti,"NUMERIC(8,2)",Yes,origination_whitelist,Preserves negative and 999.0
+delinq_2yrs,int16,analytics.fact_loans,delinq_2yrs,SMALLINT,Yes,origination_whitelist,Nullable integer
+earliest_cr_line,date32,analytics.fact_loans,earliest_cr_line,DATE,Yes,origination_whitelist,Month-level YYYY-MM-01
+fico_range_low,int16,analytics.fact_loans,fico_range_low,SMALLINT,No,origination_whitelist,CHECK 300..850
+fico_range_high,int16,analytics.fact_loans,fico_range_high,SMALLINT,No,origination_whitelist,CHECK >= fico_range_low
+inq_last_6mths,int16,analytics.fact_loans,inq_last_6mths,SMALLINT,Yes,origination_whitelist,Nullable integer
+open_acc,int16,analytics.fact_loans,open_acc,SMALLINT,Yes,origination_whitelist,Nullable integer
+pub_rec,int16,analytics.fact_loans,pub_rec,SMALLINT,Yes,origination_whitelist,Nullable integer
+revol_bal,decimal128(14,2),analytics.fact_loans,revol_bal,"NUMERIC(14,2)",No,origination_whitelist,USD revolving balance
+revol_util,decimal128(8,2),analytics.fact_loans,revol_util,"NUMERIC(8,2)",Yes,origination_whitelist,Nullable %
+total_acc,int16,analytics.fact_loans,total_acc,SMALLINT,Yes,origination_whitelist,Nullable integer
+initial_list_status,string,analytics.fact_loans,initial_list_status,CHAR(1),No,origination_whitelist,Lowercase w/f
+application_type,string,analytics.fact_loans,application_type,VARCHAR(16),No,origination_whitelist,Core CSV (absent in old mirror)
+out_prncp,decimal128(14,2),analytics.fact_loans,out_prncp,"NUMERIC(14,2)",No,post_origination_blacklist,Snapshot balance (KPI-04)
+total_pymnt,decimal128(14,2),analytics.fact_loans,total_pymnt,"NUMERIC(14,2)",No,post_origination_blacklist,Identity A audit
+total_rec_prncp,decimal128(14,2),analytics.fact_loans,total_rec_prncp,"NUMERIC(14,2)",No,post_origination_blacklist,Used in KPI-07/08
+total_rec_int,decimal128(14,2),analytics.fact_loans,total_rec_int,"NUMERIC(14,2)",No,post_origination_blacklist,Identity A audit
+total_rec_late_fee,decimal128(12,2),analytics.fact_loans,total_rec_late_fee,"NUMERIC(12,2)",No,post_origination_blacklist,Preserves tiny negatives
+recoveries,decimal128(14,2),analytics.fact_loans,recoveries,"NUMERIC(14,2)",No,outcome_blacklist,Post-CO gross recovery
+collection_recovery_fee,decimal128(14,2),analytics.fact_loans,collection_recovery_fee,"NUMERIC(14,2)",No,outcome_blacklist,DECIMAL(14,2) ROUND_HALF_UP
+last_pymnt_date,date32,analytics.fact_loans,last_pymnt_date,DATE,Yes,post_origination_blacklist,Month-level date
+next_pymnt_date,date32,analytics.fact_loans,next_pymnt_date,DATE,Yes,post_origination_blacklist,Month-level date
+last_credit_pull_date,date32,analytics.fact_loans,last_credit_pull_date,DATE,Yes,post_origination_blacklist,Month-level date
+issue_year,int16,analytics.dim_date,issue_year,SMALLINT,No,dimension_attr,2007..2018
+issue_month,int8,analytics.dim_date,issue_month,SMALLINT,No,dimension_attr,1..12
+issue_quarter,int8,analytics.dim_date,issue_quarter,SMALLINT,No,dimension_attr,1..4
+vintage,string,analytics.dim_date,vintage,VARCHAR(7),No,dimension_attr,YYYY-Q#
+term_months,int8,analytics.dim_term,term_months,SMALLINT,No,dimension_attr,36 or 60
+income_band,string,analytics.fact_loans,income_band,VARCHAR(24),No,derived_origination,Approved 7-band CASE
+dti_band,string,analytics.fact_loans,dti_band,VARCHAR(32),No,derived_origination,Approved 7-band CASE
+loan_size_band,string,analytics.fact_loans,loan_size_band,VARCHAR(20),No,derived_origination,Approved 5-band CASE
+loan_to_income_ratio,float64,analytics.fact_loans,loan_to_income_ratio,DOUBLE PRECISION,Yes,derived_origination,NULL if annual_inc <= 0
+lti_band,string,analytics.fact_loans,lti_band,VARCHAR(28),No,derived_origination,Approved 6-band CASE
+emp_length_clean,string,analytics.fact_loans,emp_length_clean,VARCHAR(24),No,derived_origination,NULL mapped Unknown / Missing
+emp_length_years,int8,analytics.fact_loans,emp_length_years,SMALLINT,Yes,derived_origination,0..10 or NULL
+fico_midpoint,float32,analytics.fact_loans,fico_midpoint,REAL,No,derived_origination,(low + high) / 2.0
+credit_history_months,int16,analytics.fact_loans,credit_history_months,SMALLINT,Yes,derived_origination,Month diff vs earliest_cr_line
+policy_feature_eligible,bool,analytics.fact_loans,policy_feature_eligible,BOOLEAN,No,metadata_flag,Whitelist parity marker
+outcome_group,string,analytics.dim_status,outcome_group,VARCHAR(32),No,dimension_outcome,Exact 9->7 mapping
+is_resolved,bool,analytics.dim_status,is_resolved,BOOLEAN,No,dimension_outcome,TRUE iff FP or CO
+is_charged_off,bool,analytics.dim_status,is_charged_off,BOOLEAN,Yes,dimension_outcome,NULL for unresolved/legacy
+is_legacy_policy,bool,analytics.dim_status,is_legacy_policy,BOOLEAN,No,dimension_outcome,2749 legacy loans
+gross_principal_loss_proxy,decimal128(14,2),analytics.fact_loans,gross_principal_loss_proxy,"NUMERIC(14,2)",Yes,outcome_blacklist,Signed CO only; NULL otherwise
+net_recovery_amount,decimal128(14,2),analytics.fact_loans,net_recovery_amount,"NUMERIC(14,2)",Yes,outcome_blacklist,CO only; NULL otherwise
+net_principal_loss_proxy,decimal128(14,2),analytics.fact_loans,net_principal_loss_proxy,"NUMERIC(14,2)",Yes,outcome_blacklist,Signed CO only (no >=0 floor)
+flag_dti_negative,bool,analytics.fact_loans,flag_dti_negative,BOOLEAN,No,dq_flag,dti < 0 (2 rows)
+flag_dti_eq_999,bool,analytics.fact_loans,flag_dti_eq_999,BOOLEAN,No,dq_flag,dti == 999.00 (135 rows)
+flag_dti_gt_100,bool,analytics.fact_loans,flag_dti_gt_100,BOOLEAN,No,dq_flag,dti > 100 (2561 rows)
+flag_inc_zero,bool,analytics.fact_loans,flag_inc_zero,BOOLEAN,No,dq_flag,annual_inc == 0 (1667 rows)
+flag_inc_gt_1m,bool,analytics.fact_loans,flag_inc_gt_1m,BOOLEAN,No,dq_flag,annual_inc > 1M (583 rows)
+flag_lti_undefined,bool,analytics.fact_loans,flag_lti_undefined,BOOLEAN,No,dq_flag,inc NULL or <= 0 (1671 rows)
+flag_pull_before_issue,bool,analytics.fact_loans,flag_pull_before_issue,BOOLEAN,No,dq_flag,pull < issue (2255 rows)
+is_mature_cohort,bool,analytics.fact_loans,is_mature_cohort,BOOLEAN,No,cohort_flag,Frozen mature flag
+cohort_split,string,analytics.fact_loans,cohort_split,VARCHAR(16),No,cohort_flag,dev / holdout / excluded
+is_sept_buffer_eligible,bool,analytics.fact_loans,is_sept_buffer_eligible,BOOLEAN,No,cohort_flag,Sept maturity-buffer flag

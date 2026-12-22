@@ -1,0 +1,111 @@
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+credentials.*
+secrets.*
+
+# Jupyter notebooks
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+/notebooks/.local/
+
+# Local data and intermediate writes
+/data/
+*.tmp
+
+# Large or sensitive local artifacts
+*.csv
+*.parquet
+*.feather
+*.xlsx
+*.xls
+*.xlsm
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.backup
+*.zip
+*.7z
+*.tar
+*.gz
+*.log
+
+# Reviewed portfolio/cohort aggregates. Detailed cell exports and the historical
+# Q07 comparison fixture stay local because they include sparse cells.
+!/docs/sql_results/q01_portfolio_kpis.csv
+!/docs/sql_results/q01_status_breakdown.csv
+!/docs/sql_results/q03_risk_by_income_band.csv
+!/docs/sql_results/q04_risk_by_dti_band.csv
+!/docs/sql_results/q06_risk_by_term.csv
+!/docs/sql_results/q08_risk_by_emp_length.csv
+!/docs/sql_results/q09_lti_analysis.csv
+!/docs/sql_results/q10_high_risk_ranking.csv
+!/docs/sql_results/q12_yoy_origination_growth.csv
+!/docs/sql_results/q13_comparable_vintage_performance.csv
+!/docs/sql_results/q14_loss_concentration_pareto.csv
+!/docs/sql_results/q15_recovery_performance.csv
+!/docs/sql_results/q15_recovery_scenarios.csv
+!/docs/sql_results/q16_risk_vs_interest_rate.csv
+!/docs/kpi_benchmarks.csv
+!/docs/portfolio_reconciliation.csv
+!/docs/source_to_target_mapping.csv
+!/docs/phase5_results/portfolio_distributions.csv
+!/docs/phase5_results/development_associations.csv
+!/docs/phase5_results/development_distributions.csv
+!/docs/phase5_results/development_grade_contrasts.csv
+!/docs/phase5_results/development_rate_intervals.csv
+!/docs/phase6_results/q19_development_aggregates.csv
+!/docs/phase6_results/q19_development_policies.csv
+!/docs/phase6_results/q19_retention_sensitivity.csv
+!/docs/phase6_results/q20_holdout_aggregates.csv
+!/docs/phase6_results/q20_holdout_policies.csv
+!/docs/phase6_results/q20_development_holdout_comparison.csv
+
+# Power BI temporary / local cache files
+*.pbit.tmp
+powerbi/*.pbix.lock
+/powerbi/**/.pbi/
+# Public preview uses screenshots and authored report source. The populated
+# semantic model and benchmark query contain embedded detailed aggregates.
+/powerbi/*.pbix
+/powerbi/*.pbit
+/powerbi/CreditRisk.SemanticModel/
+/powerbi/CreditRisk.Report/StaticResources/SharedResources/
+/powerbi/runtime_benchmarks.dax
+/powerbi/warehouse_reconciliation.json
+
+# Detailed source profiling receipts may contain exact observed extrema.
+/docs/profiling_metrics.json
+/docs/phase5_results/charts/02_origination_distributions.png
+/docs/phase5_results/charts/08_combined_risk_segments.png
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

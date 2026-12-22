@@ -1,0 +1,18 @@
+{
+  "aggregate_rows": 16,
+  "completed_at_utc": "2026-12-22T15:25:25.169657+00:00",
+  "decimal_tolerance_usd": "0.00",
+  "elapsed_seconds": 13.111,
+  "evaluated_policies": [
+    "retain_all",
+    "grade_E_dti_30"
+  ],
+  "holdout_gate_verified_at_utc": "2026-12-22T15:25:12.059339+00:00",
+  "output_sha256": {
+    "q20_development_holdout_comparison.csv": "597911bb40b8dc5fd4cb7b55cef3405774d1c872244a33a90f813e80417a5215",
+    "q20_holdout_aggregates.csv": "774d0251bde85ef5ad50baab4a9d57f2c4826e6d50cca2a97fb3cff8579fb991",
+    "q20_holdout_policies.csv": "6ba48e2061d57202bb1f6349274f25cbacf1cbc9bb36df529f48d33014b623dd"
+  },
+  "policy_freeze_sha256": "3e98f1a3e8b01a301f1508d95a38216efbb014933907b3fad68a11401be10e88",
+  "sql_python_exact_match": true
+}

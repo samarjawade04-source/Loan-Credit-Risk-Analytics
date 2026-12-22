@@ -1,0 +1,15 @@
+group_key,label,loan_count,share_of_all_loans_pct,funded_principal_usd,out_prncp_usd,notes
+all_issued_loans,All valid issued loans,2260668,100.0000,34004208600.00,9510384856.44,Complete valid portfolio
+standard_fully_paid,Fully Paid,1076751,47.6298,15210022825.00,0.00,Resolved good
+standard_charged_off,Charged Off,268559,11.8796,4177988425.00,0.00,Resolved charged off
+standard_resolved_total,Fully Paid + Charged Off,1345310,59.5094,19388011250.00,0.00,Primary resolved denominator
+current,Current,878317,38.8521,14002818250.00,9125761309.86,Unresolved active (NOT success)
+in_grace_period,In Grace Period,8436,0.3732,149085700.00,92044361.52,Unresolved delinquent
+late_16_30,Late (16-30 days),4349,0.1924,75633975.00,47949885.63,Unresolved delinquent
+late_31_120,Late (31-120 days),21467,0.9496,363792975.00,244246366.34,Unresolved delinquent
+late_total,Late (16-120 days total),25816,1.1420,439426950.00,292196251.97,Unresolved delinquent subtotal
+default_status,Default,40,0.0018,574025.00,382933.09,Unresolved default status (separate from Charged Off)
+unresolved_total,Current + Grace + Late + Default,912609,40.3690,14591904925.00,9510384856.44,Total unresolved exposure
+legacy_policy_fp,Does not meet the credit policy. Status:Fully Paid,1988,0.0879,17254600.00,0.00,Legacy policy excluded from primary cohorts
+legacy_policy_co,Does not meet the credit policy. Status:Charged Off,761,0.0337,7037825.00,0.00,Legacy policy excluded from primary cohorts
+legacy_policy_total,Legacy policy total,2749,0.1216,24292425.00,0.00,Descriptive portfolio only

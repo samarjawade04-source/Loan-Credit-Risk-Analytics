@@ -1,0 +1,26 @@
+{
+  "name": "CreditRiskSlate.json",
+  "dataColors": [
+    "#1F6F8B",
+    "#B83B3B",
+    "#A45D1A",
+    "#547692",
+    "#6C757D",
+    "#7A5992"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#142B42",
+  "tableAccent": "#1F6F8B",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#142B42"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#142B42"
+    }
+  }
+}

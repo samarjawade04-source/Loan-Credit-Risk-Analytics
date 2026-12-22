@@ -1,0 +1,19 @@
+# Recognize existing Windows line endings and intentional Markdown hard breaks.
+* whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+*.md whitespace=blank-at-eof,space-before-tab,cr-at-eol,-blank-at-eol
+
+# Phase 6 verifies these evidence files byte for byte on every replay.
+docs/phase6_policy_design.json -text
+docs/phase6_results/policy_freeze.json -text
+docs/phase6_results/q19_reconciliation.json -text
+docs/phase6_results/q19_development_aggregates.csv -text
+docs/phase6_results/q20_holdout_aggregates.csv -text
+docs/phase6_results/q20_holdout_policies.csv -text
+docs/phase6_results/q20_development_holdout_comparison.csv -text
+docs/cohort_definition.md -text
+docs/kpi_definitions.md -text
+docs/cleaning_rules.md -text
+sql/03_create_views.sql -text
+sql/policy/*.sql -text
+src/run_phase6.py -text
+src/phase6_metrics.py -text

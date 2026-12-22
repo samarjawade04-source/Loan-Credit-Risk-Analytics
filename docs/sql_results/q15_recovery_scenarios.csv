@@ -1,0 +1,4 @@
+scenario,eligible_population,aggregate_loss_proxy_usd,delta_vs_baseline_usd
+net_recovery_credit_baseline,268559,2728895582.55,0.00
+gross_principal_loss_0pct_recovery,268559,2999584427.15,270688844.60
+capped_at_zero_interpretive_check,268559,2728964874.19,69291.64

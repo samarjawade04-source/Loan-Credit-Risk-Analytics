@@ -1,0 +1,160 @@
+{
+  "dataset": {
+    "cleaned_columns": 72,
+    "cleaned_rows": 2260668,
+    "kpi_definitions_version": "1.0.0",
+    "loans_parquet_sha256": "893ea220dab653e0f0c318e6c1fcc1a35a234dcc0cbd939a493aa84188ec9d79",
+    "run_id": "20261222T133151Z_97aedc5e",
+    "schema_version": "1.0.0"
+  },
+  "design": {
+    "approved_view_features": [
+      "loan_amnt",
+      "funded_amnt",
+      "term_months",
+      "int_rate",
+      "installment",
+      "grade",
+      "sub_grade",
+      "emp_length_clean",
+      "home_ownership",
+      "annual_inc",
+      "verification_status",
+      "purpose",
+      "addr_state",
+      "dti",
+      "delinq_2yrs",
+      "earliest_cr_line",
+      "fico_range_low",
+      "fico_range_high",
+      "inq_last_6mths",
+      "open_acc",
+      "pub_rec",
+      "revol_bal",
+      "revol_util",
+      "total_acc",
+      "initial_list_status",
+      "application_type"
+    ],
+    "cohorts": [
+      {
+        "dev_issued": 320563,
+        "dev_start": "2011-01-01",
+        "holdout_end": "2016-01-01",
+        "holdout_issued": 283173,
+        "holdout_resolved": 283026,
+        "holdout_start": "2015-01-01",
+        "sept_end": "2015-10-01",
+        "sept_issued": 194363,
+        "sept_resolved": 194357,
+        "term": 36
+      },
+      {
+        "dev_issued": 17517,
+        "dev_start": "2011-01-01",
+        "holdout_end": "2014-01-01",
+        "holdout_issued": 34392,
+        "holdout_resolved": 34382,
+        "holdout_start": "2013-01-01",
+        "sept_end": "2013-10-01",
+        "sept_issued": 22503,
+        "sept_resolved": 22503,
+        "term": 60
+      }
+    ],
+    "evaluation": {
+      "holdout": "Only baseline and selected development rule. Full date window is primary, through September is sensitivity.",
+      "population": "Issued loans within the exact term-specific windows, mature, resolved as standard Fully Paid or Charged Off, and non-legacy. Term and issue date identify cohort membership only.",
+      "primary_metric": "Signed estimated net principal loss proxy divided by funded principal in the same retained or eligible population.",
+      "recovery": "Report signed net, gross with zero recovery credit, and capped-at-zero signed net as interpretive sensitivity; preserve signed primary proxies.",
+      "rounding": "Exact USD cents and integer counts; four decimal places ROUND_HALF_UP for percent and percentage-point exports; selection uses unrounded Decimal ratios.",
+      "uncertainty": "Pointwise 95% Wilson for charge-off shares; Newcombe score interval for holdout-minus-development charge-off share, separately for baseline and retained. Overlapping within-cohort comparisons are descriptive. Relative changes use the development value as denominator."
+    },
+    "policies": [
+      {
+        "dti_below": null,
+        "max_grade": null,
+        "policy": "retain_all"
+      },
+      {
+        "dti_below": null,
+        "max_grade": "C",
+        "policy": "grade_C"
+      },
+      {
+        "dti_below": null,
+        "max_grade": "D",
+        "policy": "grade_D"
+      },
+      {
+        "dti_below": null,
+        "max_grade": "E",
+        "policy": "grade_E"
+      },
+      {
+        "dti_below": null,
+        "max_grade": "F",
+        "policy": "grade_F"
+      },
+      {
+        "dti_below": 20,
+        "max_grade": null,
+        "policy": "dti_20"
+      },
+      {
+        "dti_below": 30,
+        "max_grade": null,
+        "policy": "dti_30"
+      },
+      {
+        "dti_below": 30,
+        "max_grade": "E",
+        "policy": "grade_E_dti_30"
+      },
+      {
+        "dti_below": 30,
+        "max_grade": "F",
+        "policy": "grade_F_dti_30"
+      }
+    ],
+    "predictors": [
+      "grade",
+      "dti"
+    ],
+    "selection": {
+      "application": "One common rule across both terms. Grade order A through G. DTI is origination percent, with a strict upper bound. Missing, negative or out-of-range DTI fails a DTI condition. No DTI check applies to grade-only rules.",
+      "minimum_benchmark_floors": [
+        75,
+        80,
+        85,
+        90
+      ],
+      "minimum_funded_retention_percent": 80,
+      "minimum_loan_retention_percent": 80,
+      "objective": "Maximize the smaller signed loss-rate reduction across the two development terms, subject to both retention floors in both terms and a strictly positive reduction in both. Break ties by fewer conditions, larger minimum funded retention, then policy ID. Otherwise retain all."
+    },
+    "warehouse_load_run": "bbabdf8f-2e94-4cfe-b3b6-d635287dcfc7"
+  },
+  "development_completed_at_utc": "2026-12-22T15:24:35.773794+00:00",
+  "development_csv_sha256": "63474f3249e01b281a76f9274b0dee5db163b71f70a427466c42656417969e70",
+  "development_receipt_sha256": "077ac029ce249d175de267dd68438db36ac6fe8d32ba7c8f590e8e683bbd45b1",
+  "frozen_at_utc": "2026-12-22T15:24:57.330081+00:00",
+  "method_sha256": {
+    "docs/cleaning_rules.md": "c293a84a6e7787e4420167f8a550207d45fd8f74f378845fa5fe821438296b05",
+    "docs/cohort_definition.md": "23bd95fc4d6d24d93610ff5f5efd755a47de3e03e3cdc29167c10d44607e247d",
+    "docs/kpi_definitions.md": "06ef762471717f4abf2f9ba71fdda798d26103deab40a00f4bd0246f1b12fd77",
+    "docs/phase6_policy_design.json": "36299a15a41a4f2a1fa86f89f2b0ba367cd5f52065fca4a0ffa8c5b7f68f88b8",
+    "sql/03_create_views.sql": "22718469f85c217050cdc0454af2e5089da63e6ecf3c2c6717fb7dbab71f7ebf",
+    "sql/policy/policy_metrics.sql": "0fa070996e6f4721df564eb1e07c828a372ed6467ad01d1fcf9ce6811683219c",
+    "sql/policy/q19_development.sql": "1f31e54eea12222e041a872dcf2b7c825b6472aa5493c65b3ec49ff17c11c9ff",
+    "sql/policy/q20_holdout.sql": "c2e840698a6c4dde91f8904a14eefb64f8f6955bf9ab5fc088eb54526cae5786",
+    "src/phase6_metrics.py": "a3199fb46342b5a22b255c2627bb14b278703a006e3926f6cfae4b093ddc0379",
+    "src/run_phase6.py": "f128cc2e8f73adec5f8ac9994d6e1df644233d204cb7a7f9a686b641810ec112"
+  },
+  "selected_policy": {
+    "dti_below": 30,
+    "max_grade": "E",
+    "policy": "grade_E_dti_30"
+  },
+  "stage": "before Q20 outcome access"
+}

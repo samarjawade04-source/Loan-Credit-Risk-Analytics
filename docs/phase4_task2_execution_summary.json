@@ -1,0 +1,187 @@
+{
+  "queries_executed": 18,
+  "total_elapsed_ms": 109085.97,
+  "queries": [
+    {
+      "query_id": "Q01",
+      "sql_file": "sql/queries/q01_portfolio_kpis.sql",
+      "output_csv": "docs/sql_results/q01_portfolio_kpis.csv",
+      "row_count": 1,
+      "column_count": 22,
+      "elapsed_ms": 2203.94
+    },
+    {
+      "query_id": "Q02",
+      "sql_file": "sql/queries/q02_risk_by_grade.sql",
+      "output_csv": "docs/sql_results/q02_risk_by_grade.csv",
+      "row_count": 67,
+      "column_count": 9,
+      "elapsed_ms": 1081.42
+    },
+    {
+      "query_id": "Q03",
+      "sql_file": "sql/queries/q03_risk_by_income_band.sql",
+      "output_csv": "docs/sql_results/q03_risk_by_income_band.csv",
+      "row_count": 12,
+      "column_count": 8,
+      "elapsed_ms": 851.55
+    },
+    {
+      "query_id": "Q04",
+      "sql_file": "sql/queries/q04_risk_by_dti_band.sql",
+      "output_csv": "docs/sql_results/q04_risk_by_dti_band.csv",
+      "row_count": 8,
+      "column_count": 10,
+      "elapsed_ms": 856.86
+    },
+    {
+      "query_id": "Q05",
+      "sql_file": "sql/queries/q05_risk_by_purpose.sql",
+      "output_csv": "docs/sql_results/q05_risk_by_purpose.csv",
+      "row_count": 26,
+      "column_count": 9,
+      "elapsed_ms": 1849.71
+    },
+    {
+      "query_id": "Q06",
+      "sql_file": "sql/queries/q06_risk_by_term.sql",
+      "output_csv": "docs/sql_results/q06_risk_by_term.csv",
+      "row_count": 2,
+      "column_count": 11,
+      "elapsed_ms": 2156.63
+    },
+    {
+      "query_id": "Q07",
+      "sql_file": "sql/queries/q07_regional_risk.sql",
+      "output_csv": "docs/sql_results/q07_regional_risk.csv",
+      "row_count": 95,
+      "column_count": 8,
+      "elapsed_ms": 89938.94
+    },
+    {
+      "query_id": "Q08",
+      "sql_file": "sql/queries/q08_risk_by_emp_length.sql",
+      "output_csv": "docs/sql_results/q08_risk_by_emp_length.csv",
+      "row_count": 24,
+      "column_count": 7,
+      "elapsed_ms": 775.89
+    },
+    {
+      "query_id": "Q09",
+      "sql_file": "sql/queries/q09_lti_analysis.sql",
+      "output_csv": "docs/sql_results/q09_lti_analysis.csv",
+      "row_count": 10,
+      "column_count": 9,
+      "elapsed_ms": 789.74
+    },
+    {
+      "query_id": "Q10",
+      "sql_file": "sql/queries/q10_high_risk_ranking.sql",
+      "output_csv": "docs/sql_results/q10_high_risk_ranking.csv",
+      "row_count": 46,
+      "column_count": 9,
+      "elapsed_ms": 1038.31
+    },
+    {
+      "query_id": "Q11",
+      "sql_file": "sql/queries/q11_monthly_origination_trends.sql",
+      "output_csv": "docs/sql_results/q11_monthly_origination_trends.csv",
+      "row_count": 139,
+      "column_count": 7,
+      "elapsed_ms": 890.72
+    },
+    {
+      "query_id": "Q12",
+      "sql_file": "sql/queries/q12_yoy_origination_growth.sql",
+      "output_csv": "docs/sql_results/q12_yoy_origination_growth.csv",
+      "row_count": 12,
+      "column_count": 7,
+      "elapsed_ms": 843.79
+    },
+    {
+      "query_id": "Q13",
+      "sql_file": "sql/queries/q13_comparable_vintage_performance.sql",
+      "output_csv": "docs/sql_results/q13_comparable_vintage_performance.csv",
+      "row_count": 21,
+      "column_count": 9,
+      "elapsed_ms": 1448.74
+    },
+    {
+      "query_id": "Q14",
+      "sql_file": "sql/queries/q14_loss_concentration_pareto.sql",
+      "output_csv": "docs/sql_results/q14_loss_concentration_pareto.csv",
+      "row_count": 7,
+      "column_count": 7,
+      "elapsed_ms": 644.54
+    },
+    {
+      "query_id": "Q15",
+      "sql_file": "sql/queries/q15_recovery_performance.sql",
+      "output_csv": "docs/sql_results/q15_recovery_performance.csv",
+      "row_count": 7,
+      "column_count": 14,
+      "elapsed_ms": 676.25
+    },
+    {
+      "query_id": "Q16",
+      "sql_file": "sql/queries/q16_risk_vs_interest_rate.sql",
+      "output_csv": "docs/sql_results/q16_risk_vs_interest_rate.csv",
+      "row_count": 14,
+      "column_count": 8,
+      "elapsed_ms": 923.19
+    },
+    {
+      "query_id": "Q17",
+      "sql_file": "sql/queries/q17_outstanding_exposure.sql",
+      "output_csv": "docs/sql_results/q17_outstanding_exposure.csv",
+      "row_count": 52,
+      "column_count": 6,
+      "elapsed_ms": 1193.89
+    },
+    {
+      "query_id": "Q18",
+      "sql_file": "sql/queries/q18_combined_risk_segmentation.sql",
+      "output_csv": "docs/sql_results/q18_combined_risk_segmentation.csv",
+      "row_count": 56,
+      "column_count": 9,
+      "elapsed_ms": 921.86
+    }
+  ],
+  "explain_analyze": {
+    "Q01": {
+      "top_node": "Finalize Aggregate  (cost=184037.86..184037.91 rows=1 width=512) (actual time=2091.135..2101.095 rows=1.00 loops=1)",
+      "planning_time": "Planning Time: 0.298 ms",
+      "execution_time": "Execution Time: 2101.227 ms"
+    },
+    "Q02": {
+      "top_node": "Finalize GroupAggregate  (cost=107746.20..107773.47 rows=70 width=153) (actual time=1136.506..1144.906 rows=67.00 loops=1)",
+      "planning_time": "Planning Time: 0.637 ms",
+      "execution_time": "Execution Time: 1145.116 ms"
+    },
+    "Q10": {
+      "top_node": "Incremental Sort  (cost=108406.30..108482.86 rows=65 width=135) (actual time=1112.974..1125.722 rows=46.00 loops=1)",
+      "planning_time": "Planning Time: 0.873 ms",
+      "execution_time": "Execution Time: 1126.031 ms"
+    },
+    "Q11": {
+      "top_node": "WindowAgg  (cost=114478.65..114506.96 rows=130 width=148) (actual time=921.841..935.573 rows=139.00 loops=1)",
+      "planning_time": "Planning Time: 0.690 ms",
+      "execution_time": "Execution Time: 935.846 ms"
+    },
+    "Q14": {
+      "top_node": "Sort  (cost=107688.09..107688.11 rows=7 width=152) (actual time=715.136..729.054 rows=7.00 loops=1)",
+      "planning_time": "Planning Time: 0.343 ms",
+      "execution_time": "Execution Time: 729.239 ms"
+    },
+    "Q17": {
+      "top_node": "WindowAgg  (cost=119322.13..119325.00 rows=126 width=108) (actual time=1258.318..1273.378 rows=52.00 loops=1)",
+      "planning_time": "Planning Time: 0.771 ms",
+      "execution_time": "Execution Time: 1273.577 ms"
+    },
+    "Q18": {
+      "top_node": "Incremental Sort  (cost=107673.23..107721.45 rows=98 width=131) (actual time=1012.185..1027.025 rows=56.00 loops=1)",
+      "planning_time": "Planning Time: 0.495 ms",
+      "execution_time": "Execution Time: 1027.283 ms"
+    }
+  }
+}
