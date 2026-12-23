@@ -17,3 +17,6 @@ sql/03_create_views.sql -text
 sql/policy/*.sql -text
 src/run_phase6.py -text
 src/phase6_metrics.py -text
+
+# The demo test compares this generated UTF-8 CSV byte for byte.
+examples/synthetic/loans.csv text eol=lf

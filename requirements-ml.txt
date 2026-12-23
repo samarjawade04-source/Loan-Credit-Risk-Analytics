@@ -1,0 +1,6 @@
+# Optional Advanced Edition modeling and inference environment.
+-r requirements.txt
+scikit-learn
+lightgbm
+joblib
+threadpoolctl

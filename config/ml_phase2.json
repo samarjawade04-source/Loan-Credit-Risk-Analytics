@@ -1,0 +1,33 @@
+{
+  "seed": 74123,
+  "threads": 4,
+  "train": ["2011-01-01", "2014-01-01"],
+  "tune": ["2014-01-01", "2014-07-01"],
+  "calibrate": ["2014-07-01", "2014-10-01"],
+  "select": ["2014-10-01", "2015-01-01"],
+  "evaluate": ["2015-01-01", "2016-01-01"],
+  "term": 36,
+  "numeric": ["loan_amnt", "annual_inc", "dti", "delinq_2yrs", "fico_range_low", "inq_last_6mths", "open_acc", "pub_rec", "revol_bal", "revol_util", "total_acc"],
+  "categorical": ["grade", "emp_length_clean", "home_ownership", "verification_status", "purpose"],
+  "logistic_grid": [
+    {"C": 0.03, "class_weight": null},
+    {"C": 0.3, "class_weight": null},
+    {"C": 3.0, "class_weight": null},
+    {"C": 0.3, "class_weight": "balanced"}
+  ],
+  "lightgbm_grid": [
+    {"num_leaves": 15, "min_child_samples": 150},
+    {"num_leaves": 31, "min_child_samples": 150},
+    {"num_leaves": 31, "min_child_samples": 400}
+  ],
+  "max_iterations": 600,
+  "early_stopping_rounds": 30,
+  "thresholds": [0.05, 0.075, 0.1, 0.125, 0.15, 0.175, 0.2, 0.25, 0.3, 0.35, 0.4, 0.5],
+  "selection_recall_floor": 0.30,
+  "lightgbm_min_ap_uplift": 0.005,
+  "lightgbm_max_brier_degradation": 0.0005,
+  "bootstrap_replicates": 200,
+  "subgroup_min_size": 250,
+  "subgroup_min_class": 20,
+  "shap_sample": 1500
+}

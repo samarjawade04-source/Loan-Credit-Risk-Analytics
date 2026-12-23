@@ -16,7 +16,7 @@
 - **Last Updated (Kaggle API):** `2019-04-10T18:03:34.347Z`
 - **License (Kaggle API & HTML JSON-LD):** `CC0: Public Domain` (`https://creativecommons.org/publicdomain/zero/1.0/`)
 - **Original Provenance:** LendingClub historical download portal (`https://www.lendingclub.com/info/download-data.action`), preprocessed by publisher (`https://github.com/nateGeorge/preprocess_lending_club_data`) to strip `%` from `int_rate` and `revol_util` and cast them to floats.
-- **Original-source redistribution:** The original portal now redirects to the current banking site. Its historical download terms could not be recovered. Keep the raw source, borrower records, mirrored workbook and detailed export artifacts local. See the [final publication audit](final_project_audit.md) for the reviewed release scope.
+- **Original-source redistribution:** The original portal now redirects to the current banking site. Its historical download terms could not be recovered. Keep the raw source, borrower records, mirrored workbook and detailed export artifacts local. See the [final publication audit](internal/final_project_audit.md) for the reviewed release scope.
 - **Extraction Source (Local):** Extracted `accepted_2007_to_2018Q4.csv.gz` only from `the local archive download` (`1,356,507,910` bytes, unchanged). Rejected-loan files were **not** extracted.
 
 ### Companion Data Dictionary

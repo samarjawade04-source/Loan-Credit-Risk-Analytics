@@ -5,10 +5,12 @@
 - Built a chunked Python and PyArrow ETL pipeline and PostgreSQL star schema for 2,260,668 historical LendingClub loans, reconciling $34.00B in funded principal to exact USD cents across source, warehouse and KPI outputs.
 - Optimized a PostgreSQL regional-risk query with CTEs and pre-aggregation, reducing same-session execution time from 84.415 s to 1.031 s while preserving all 95 ordered result rows. Delivered SQL analyses for 20 credit-risk business questions.
 - Built a four-page Power BI dashboard with 121 explicit DAX measures and 143 passing native benchmark checks. Evaluated a frozen grade and DTI rule on chronological holdouts and reported both retention trade-offs and adverse performance drift.
+- Trained leakage-controlled 36-month credit risk models (Logistic Regression vs. LightGBM) under a frozen 2011–2014 → 2015 evaluation protocol; selected Logistic Regression (**0.6787 ROC-AUC, 0.2545 AP, 0.12075 Brier**) when LightGBM fell below the predeclared validation AP hurdle (`0.00109 < 0.005`).
+- Shipped a recruiter-facing **Streamlit** web app (6 pages), **FastAPI** backend (`/predict`, `/explain`, `/analytics/*`), Docker configs, and an **evidence-grounded AI Analytics Assistant** protected by `sqlglot` PostgreSQL AST SQL validation, small-group suppression, and numerical grounding checks (**49/49** AI/SQL security tests; **145/145** total checks passing locally with live PostgreSQL).
 
 ## LinkedIn project description
 
-I analyzed 2.26 million historical LendingClub issued loans using Python, PostgreSQL, SQL, SciPy and Power BI. The project follows the data from chunked cleaning and exact USD reconciliation to a four-page dashboard and an executive memo. I compared credit grades and loan terms, measured concentration in a signed loss proxy, and evaluated a transparent lending rule on chronological holdouts. The 36-month retained group’s charge-off share increased versus development, and the 60-month September sensitivity fell below both retention floors. The findings support targeted portfolio reviews and further policy research.
+I analyzed 2.26 million historical LendingClub issued loans using Python, PostgreSQL, SQL, SciPy, scikit-learn, LightGBM, Power BI, FastAPI, and Streamlit. The Advanced Edition adds a leakage-controlled credit risk modeling pipeline, interactive What-If & PSI drift dashboards, REST inference API, Docker packaging, and a zero-cost offline AI Analytics Assistant protected by PostgreSQL AST SQL validation (`sqlglot`). See the [comprehensive interview guide](interview_preparation.md) and [final audit](final_advanced_project_audit.md).
 
 ## Interview questions and answers
 
@@ -48,4 +50,4 @@ The [captioned walkthrough](credit_risk_walkthrough.mp4) uses the verified Deskt
 | 1:12–1:36 | Lending policy simulator | I selected and froze a grade A through E and DTI below 30% rule on development data. In chronological holdout, the retained 36-month charge-off share rose 1.36 percentage points versus development. Both 60-month September retention measures were 79.64%. |
 | 1:36–2:00 | Decision and limitations | I recommend targeted loss review and fresh validation before changing eligibility. The dashboard separates scenarios from the locked holdout and makes Fully Paid exclusions visible. These are retrospective estimates from historical issued loans, so they cannot establish applicant approval rates or guaranteed savings. |
 
-[Warehouse sign-off](phase3_signoff.md) · [SQL verification](phase4_signoff.md) · [Statistical verification](phase5_signoff.md) · [Policy results](phase6_signoff.md) · [Power BI verification](phase7_signoff.md)
+[Warehouse sign-off](internal/phase3_signoff.md) · [SQL verification](internal/phase4_signoff.md) · [Statistical verification](internal/phase5_signoff.md) · [Policy results](internal/phase6_signoff.md) · [Power BI verification](internal/phase7_signoff.md)

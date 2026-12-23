@@ -1,5 +1,6 @@
 # Virtual environments
 .venv/
+.venv-streamlit/
 venv/
 env/
 ENV/
@@ -34,6 +35,10 @@ secrets.*
 
 # Local data and intermediate writes
 /data/
+# Historical ML models, any local prediction export, and local model binaries.
+*.joblib
+*.pkl
+*.pickle
 *.tmp
 
 # Large or sensitive local artifacts
@@ -56,6 +61,7 @@ secrets.*
 
 # Reviewed portfolio/cohort aggregates. Detailed cell exports and the historical
 # Q07 comparison fixture stay local because they include sparse cells.
+!/examples/synthetic/loans.csv
 !/docs/sql_results/q01_portfolio_kpis.csv
 !/docs/sql_results/q01_status_breakdown.csv
 !/docs/sql_results/q03_risk_by_income_band.csv

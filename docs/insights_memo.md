@@ -34,7 +34,7 @@ The retain-all baseline includes all eligible mature, non-legacy Fully Paid or C
 | 36 months | 24,625 (10.22%) | $277,337,450.00 | $41,001,210.97 (14.96%) |
 | 60 months | 4,273 (16.60%) | $88,340,025.00 | $29,648,070.04 (27.01%) |
 
-The Fully Paid percentage uses all eligible Fully Paid loans in the same term and window. The loss proxy percentage uses total baseline signed loss proxy in that term and window. Excluded funding is historical volume. Excluded loss proxy is a historical accounting estimate. [Policy evaluation](phase6_signoff.md)
+The Fully Paid percentage uses all eligible Fully Paid loans in the same term and window. The loss proxy percentage uses total baseline signed loss proxy in that term and window. Excluded funding is historical volume. Excluded loss proxy is a historical accounting estimate. [Policy evaluation](internal/phase6_signoff.md)
 
 ## Recommended actions, in priority order
 
@@ -44,4 +44,4 @@ The Fully Paid percentage uses all eligible Fully Paid loans in the same term an
 
 ## Interpretation limits
 
-One historical U.S. lender and issued loans only. The observation date is inferred. Right-censoring and recovery lag remain even with mature-cohort filters. The analysis is a retrospective chronological evaluation using snapshot outcomes. Event dates and cash flows are insufficient for fixed-horizon default probabilities, realized ROI or audited losses. Statistical intervals assume independent loans. [Definitions and limits](limitations.md) · [Power BI validation](phase7_signoff.md)
+One historical U.S. lender and issued loans only. The observation date is inferred. Right-censoring and recovery lag remain even with mature-cohort filters. The analysis is a retrospective chronological evaluation using snapshot outcomes. Event dates and cash flows are insufficient for fixed-horizon default probabilities, realized ROI or audited losses. Statistical intervals assume independent loans. [Definitions and limits](limitations.md) · [Power BI validation](internal/phase7_signoff.md)

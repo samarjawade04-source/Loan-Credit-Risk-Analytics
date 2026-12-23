@@ -1,0 +1,9 @@
+# ML dataset card
+
+**Source.** The signed-off LendingClub Parquet contains 2,260,668 issued loans and 72 columns. The ML workflow reuses the original versioned manifest, SHA-256 verification and maturity flags. No raw download, production rewrite or published training dataset is required. [Dataset provenance and rights](dataset_manifest.md) · [Frozen cohorts](cohort_definition.md)
+
+**Population.** Eligible resolved 36-month loans from 2011 through 2015. Fully Paid is 0 and Charged Off is 1. The earlier development windows were split within the approved 2011–2014 cohort. The 2015 retrospective comparison uses the previously examined chronological evaluation period. See the [model comparison](ml_model_comparison.md) for observed cohort counts and prevalence.
+
+**Quality and privacy.** Period, maturity, resolved status, exclusion of legacy loans, unique IDs, target consistency and Arrow feature types are verified. The read-only warehouse comparison reconciles year-level records and distinct IDs. Missingness is counted after invalid DTI and nonpositive income are treated as missing model inputs. Income bands, issue periods and funded cents support evaluation. They do not enter the predictor matrix. No IDs, real records, individual predictions or individual real explanations are released.
+
+**Limitations.** The dataset reflects LendingClub's historical issuance and includes only observed resolved loans for the ML task. Observation timing in late March or early April 2019 was inferred. Excluding unresolved observations changes the population and leaves residual right-censoring and vintage effects. Outcomes cannot be assigned a common follow-up horizon or verified as available on the historical decision date. Scores describe the population modeled and cannot establish applicant risk, fairness, causal effects or prospective performance.

@@ -14,7 +14,7 @@ from run_sql_analyses import _cell_str
 BASELINE = PROJECT_ROOT / "sql/benchmarks/q07_task2_baseline.sql"
 OPTIMIZED = PROJECT_ROOT / "sql/queries/q07_regional_risk.sql"
 EXPECTED = PROJECT_ROOT / "tests/fixtures/q07_task2_baseline.csv"
-REPORT = PROJECT_ROOT / "docs/phase4_q07_benchmark.json"
+REPORT = PROJECT_ROOT / "docs/internal/phase4_q07_benchmark.json"
 
 
 def main() -> None:

@@ -145,6 +145,13 @@ def test_aggregate_inventory_and_fresh_notebook_outputs():
     assert len(execution) == 2
     for entry in execution:
         assert entry["error_outputs"] == 0 and entry["figure_outputs"] == 4
-        notebook = nbformat.read(ROOT / entry["notebook"], as_version=4)
+        source_path = ROOT / entry["notebook"]
+        notebook = nbformat.read(source_path, as_version=4)
         code = [cell for cell in notebook.cells if cell.cell_type == "code"]
+        if all(cell.execution_count is None for cell in code):
+            # Publication leaves notebook sources clean and archives executed evidence locally.
+            archive = nbformat.read(source_path.parent / ".local" / source_path.name, as_version=4)
+            executed = [cell for cell in archive.cells if cell.cell_type == "code"]
+            assert [cell.source for cell in executed] == [cell.source for cell in code]
+            code = executed
         assert [cell.execution_count for cell in code] == list(range(1, len(code) + 1))

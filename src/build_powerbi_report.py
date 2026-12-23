@@ -76,7 +76,12 @@ class Page:
         self.text("scope", (25, 57, 1388, 36), subtitle, 11, color=MUTED)
         self.visual("navigation", "pageNavigator", (669, 13, 745, 41), "",
                     container={"background": obj(show=False)},
-                    objects={"text": obj(fontSize=10, fontFamily="Segoe UI")})
+                    objects={"text": [
+                        *obj(fontSize=10, fontFamily="Segoe UI"),
+                        *({"properties": {"fontSize": {"expr": {"Literal": {"Value": "8D"}}}},
+                           "selector": {"id": state}}
+                          for state in ("default", "hover", "press", "selected")),
+                    ]})
 
     def visual(self, tag, kind, rect, title, roles=None, objects=None, container=None, sort=None):
         vid = key(self.id + tag)
@@ -305,7 +310,7 @@ def policy():
             ("funded retention", "Funded volume retained", 2),
             ("excluded proxy M", "Excluded signed proxy", 2),
         )):
-            sides[mode].append(page.card(mode + suffix, (x + i * 228, y, 220, 83), f"{mode} {suffix} display", label,
+            sides[mode].append(page.card(mode + suffix, (x + i * 228, y, 220, 91), f"{mode} {suffix} display", label,
                                         precision=decimals, size=18, accent=RED if i == 2 else INK))
         sides[mode].append(page.table(mode+"risk", (x, 275, width, 169), caption+" · charge-off trade-off",
                                       [TERM, measure(f"{mode} Eligible loans", "Eligible"),

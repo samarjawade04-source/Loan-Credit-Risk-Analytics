@@ -1,0 +1,79 @@
+name: Data-free regression
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+            requirements-ml.txt
+            constraints.txt
+      - name: Install macOS OpenMP runtime
+        if: runner.os == 'macOS'
+        run: brew install libomp
+      - name: Install and verify dependencies
+        run: |
+          python -m pip install -r requirements-dev.txt -r requirements-ml.txt
+          python -m pip check
+      - name: Cleaning and synthetic demo
+        run: >-
+          python -B -m pytest -p no:cacheprovider -q
+          tests/test_cleaning_unit.py tests/test_synthetic_demo.py
+          tests/test_cleaning_integration.py -k "not bounded_real_source_sample"
+      - name: Statistical and policy checks
+        run: >-
+          python -B -m pytest -p no:cacheprovider -q
+          tests/test_phase5_analysis.py::test_statistical_assumption_gates_and_known_intervals
+          tests/test_phase6_policy.py::test_origination_feature_rules_and_missing_values
+          tests/test_phase6_policy.py::test_shared_selection_enforces_both_floors_and_both_terms
+          tests/test_phase6_policy.py::test_signed_proxy_and_capped_sensitivity_are_separate
+          tests/test_phase6_policy.py::test_holdout_gate_rejects_tampering_before_outcome_access
+          tests/test_advanced_ml.py
+
+  phase3-app:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements-app.txt
+      - name: Install and verify Phase 3 app dependencies
+        run: |
+          python -m pip install -r requirements-app.txt
+          python -m pip check
+      - name: Phase 3 and Phase 4 app/AI checks (data-free)
+        run: >-
+          python -B -m pytest -p no:cacheprovider -q
+          tests/test_phase3_app.py -k "not historical_frozen_model"
+          && python -B -m pytest -p no:cacheprovider -q
+          tests/test_phase4_ai.py

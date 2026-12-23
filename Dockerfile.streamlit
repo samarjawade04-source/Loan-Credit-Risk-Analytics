@@ -1,0 +1,32 @@
+# Public Streamlit web application (synthetic demonstration mode only).
+FROM python:3.13-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    CREDIT_RISK_MODE=synthetic \
+    PYTHONPATH=/app/src
+
+WORKDIR /app
+
+COPY requirements-app.txt /app/requirements-app.txt
+RUN pip install --no-cache-dir -r /app/requirements-app.txt
+
+RUN useradd --create-home --shell /usr/sbin/nologin appuser
+
+COPY --chown=appuser:appuser .streamlit /app/.streamlit
+COPY --chown=appuser:appuser src/app_core /app/src/app_core
+COPY --chown=appuser:appuser src/ai_assistant /app/src/ai_assistant
+COPY --chown=appuser:appuser src/app /app/src/app
+COPY --chown=appuser:appuser docs/sql_results /app/docs/sql_results
+COPY --chown=appuser:appuser docs/ml_results /app/docs/ml_results
+COPY --chown=appuser:appuser docs/phase5_results /app/docs/phase5_results
+COPY --chown=appuser:appuser docs/phase6_results /app/docs/phase6_results
+
+USER appuser
+EXPOSE 8501
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=25s --retries=3 \
+  CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)" || exit 1
+
+CMD ["streamlit", "run", "src/app/streamlit_app.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true"]

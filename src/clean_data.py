@@ -2,7 +2,7 @@
 
 Implements the approved 72-column schema (docs/cleaned_schema.md), frozen cohorts
 (docs/cohort_definition.md), signed financial proxies (docs/kpi_definitions.md),
-and manifest-last atomic publication (docs/cleaning_pipeline_design.md).
+and manifest-last atomic publication (docs/internal/cleaning_pipeline_design.md).
 
 Raw files in data/raw/ are strictly read-only. Never concatenates all chunks in RAM.
 
