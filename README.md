@@ -2,7 +2,9 @@
 
 **Python · PostgreSQL · SQL · SciPy · Power BI · DAX**
 
-Where did historical lending losses concentrate, and what issued-loan volume would a tighter rule have retained? This project follows **2,260,668 LendingClub loans** from source validation to a four-page Power BI dashboard and a retrospective policy evaluation. [Executive memo (PDF)](docs/insights_memo.pdf) · [Method and results (Markdown)](docs/insights_memo.md) · [Final audit](docs/internal/final_project_audit.md)
+**[Live Demo (Streamlit Community Cloud)](https://samar-credit-risk-analytics.streamlit.app/)** · [Executive memo (PDF)](docs/insights_memo.pdf) · [Method and results (Markdown)](docs/insights_memo.md) · [Final audit](docs/final_advanced_project_audit.md)
+
+Where did historical lending losses concentrate, and what issued-loan volume would a tighter rule have retained? This project follows **2,260,668 LendingClub loans** from source validation to a four-page Power BI dashboard, a retrospective policy evaluation, an interactive Streamlit/FastAPI platform, and an evidence-grounded AI analytics assistant.
 
 ![Power BI executive overview with issued-loan KPIs, funded principal by month, and loss concentration by grade](powerbi/screenshots/Executive%20overview.png)
 
@@ -84,7 +86,9 @@ A secure, evidence-grounded **AI Analytics Assistant** is integrated into both S
 | Original analytics, PostgreSQL 19 warehouse & Power BI | **Verified** | 2,260,668 loans, Q07 `84.415 s → 1.031 s`, 143 DAX checks, `6/6` live PostgreSQL tests |
 | Phase 1–2 ML modeling & freeze | **Verified** | Freeze `2e46b23539fe88de...`, Logistic `0.6787` ROC-AUC / `0.2545` AP / `0.12075` Brier |
 | Phase 3–4 Streamlit, FastAPI & AI security | **Verified (Local)** | `49/49` AI/SQL security tests, `130 passed / 6 skipped` sandbox suite (+ `6/6` live DB), 0 secret hits across 263 files |
-| Docker runtime, optional live LLM, remote CI & Cloud deploy | **Pending** | Docker Desktop daemon stopped; no `AI_API_KEY` set; repo not yet pushed to GitHub |
+| Live Streamlit Cloud demo (`samar-credit-risk-analytics.streamlit.app`) | **Verified** | All 6 pages passed unauthenticated (`stException = 0`), synthetic-only & offline AI mode confirmed |
+| Docker runtime & optional live external LLM | **Pending** | Docker Desktop daemon stopped; no `AI_API_KEY` configured |
+| GitHub Actions CI | **Fixed / Re-running** | `regression` (`ubuntu`, `windows`) **PASSED**; `phase3-app` split into cross-platform steps (no `&&`) |
 
 [Final Advanced Edition audit](docs/final_advanced_project_audit.md) · [Interview preparation guide](docs/interview_preparation.md) · [Portfolio materials](docs/portfolio_materials.md)
 

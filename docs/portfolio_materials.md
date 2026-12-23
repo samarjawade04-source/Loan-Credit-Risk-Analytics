@@ -10,7 +10,7 @@
 
 ## LinkedIn project description
 
-I analyzed 2.26 million historical LendingClub issued loans using Python, PostgreSQL, SQL, SciPy, scikit-learn, LightGBM, Power BI, FastAPI, and Streamlit. The Advanced Edition adds a leakage-controlled credit risk modeling pipeline, interactive What-If & PSI drift dashboards, REST inference API, Docker packaging, and a zero-cost offline AI Analytics Assistant protected by PostgreSQL AST SQL validation (`sqlglot`). See the [comprehensive interview guide](interview_preparation.md) and [final audit](final_advanced_project_audit.md).
+I analyzed 2.26 million historical LendingClub issued loans using Python, PostgreSQL, SQL, SciPy, scikit-learn, LightGBM, Power BI, FastAPI, and Streamlit. The Advanced Edition adds a leakage-controlled credit risk modeling pipeline, interactive What-If & PSI drift dashboards, REST inference API, Docker packaging, and a zero-cost offline AI Analytics Assistant protected by PostgreSQL AST SQL validation (`sqlglot`). Live public demo: https://samar-credit-risk-analytics.streamlit.app/ · See the [comprehensive interview guide](interview_preparation.md) and [final audit](final_advanced_project_audit.md).
 
 ## Interview questions and answers
 

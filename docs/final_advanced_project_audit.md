@@ -1,7 +1,11 @@
 # Final Advanced Edition Project Audit
 
 **Audit Date:** 2026-12-23  
-**Overall Project Status:** **PARTIAL (All local implementation, analytical reconciliation, live PostgreSQL validation, ML integrity, AI/SQL security, UI/API verification, regression tests, and publication security audits PASSED. Docker Desktop runtime, optional live external LLM check, remote GitHub-hosted CI, and public Streamlit Cloud deployment remain pending external/user actions.)**
+**Overall Project Status:** **LIVE & VERIFIED (Public Streamlit app live at https://samar-credit-risk-analytics.streamlit.app/; GitHub repo published; all local checks `145/145` passed. Docker Desktop runtime, optional live external LLM check, and final CI re-run conclusion remain pending.)**
+
+## 0. Live Deployment & GitHub Actions Verification
+- **Live Public URL:** `https://samar-credit-risk-analytics.streamlit.app/` — Verified unauthenticated across all 6 pages with `stException = 0`, `Public Synthetic Demo` mode only (no Historical Research Mode exposed), `Offline Deterministic (No External LLM)` provider, and `aggregate_local` SQL mode.
+- **GitHub Actions run `#51269695058` (`b4993bc`):** `regression (ubuntu-latest)` **PASS**, `regression (windows-latest)` **PASS**, `regression (macos-latest)` cancelled. `phase3-app` failed due to folded `&&` chaining in PowerShell — fixed by splitting into two separate cross-platform steps in `.github/workflows/regression.yml` (verified locally: `11/11` and `49/49` passing in `.venv-streamlit`).
 
 ---
 
